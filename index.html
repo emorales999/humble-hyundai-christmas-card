@@ -352,15 +352,18 @@
     window.addEventListener("resize", function(){ size(); if (reduced) draw(); });
   })();
 
-  /* ---------- Fancy music-box "Carol of the Bells" + one-time voice greeting ---------- */
+  /* ---------- Fancy music-box "We Wish You a Merry Christmas" + one-time voice greeting ---------- */
   var audio = null, master = null, musicTimer = null, muted = false, playing = false;
   var voicePlayed = false, voiceEl = null;
-  // [note, beats] — Carol of the Bells motif, loops under/after the voice
-  var N = {G4:392.00,A4:440.00,Bb4:466.16,C5:523.25,D5:587.33};
-  var MOTIF = [["D5",.75],["C5",.25],["D5",.5],["Bb4",.5]];
-  var VARIANT = [["Bb4",.75],["A4",.25],["Bb4",.5],["G4",.5]];
-  var MELODY = [].concat(MOTIF,MOTIF,MOTIF,MOTIF,VARIANT,VARIANT,MOTIF,MOTIF,[["D5",2]]);
-  var BEAT = 0.52;
+  // [note, beats] — We Wish You a Merry Christmas, loops under/after the voice
+  var N = {D5:587.33,E5:659.25,F5:698.46,"F#5":739.99,G5:783.99,A5:880.00,B5:987.77,C6:1046.50};
+  var MELODY = [
+    ["D5",1],["G5",1],["G5",.5],["A5",.5],["G5",.5],["F#5",.5],["E5",1],["E5",1],
+    ["A5",1],["A5",.5],["B5",.5],["A5",.5],["G5",.5],["F#5",1],["D5",1],["D5",1],
+    ["B5",1],["B5",.5],["C6",.5],["B5",.5],["A5",.5],["G5",1],["D5",1],["D5",.5],["E5",.5],
+    ["A5",1],["F#5",1],["G5",2]
+  ];
+  var BEAT = 0.42;
   function note(freq, when, beats){
     var dur = Math.max(1.6, beats * BEAT * 1.6);
     var parts = [[1, 0.20], [2, 0.065], [3, 0.028], [0.5, 0.075]];
